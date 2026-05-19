@@ -1,0 +1,21 @@
+# ROS2 ros2_control configuration (reference)
+# This YAML can be used with ros2_control + gazebo_ros2_control
+# when replacing the diff_drive_controller plugin.
+#
+# To use: load as parameters of the controller_manager node.
+#
+# controller_manager:
+#   ros__parameters:
+#     update_rate: 100
+#
+# left_to_base_controller:
+#   type: velocity_controllers/JointVelocityController
+#   joints:
+#     - left_to_base
+#   pid: {p: 100, i: 0.001, d: 0.001}
+#
+# right_to_base_controller:
+#   type: velocity_controllers/JointVelocityController
+#   joints:
+#     - right_to_base
+#   pid: {p: 100, i: 0.001, d: 0.001}

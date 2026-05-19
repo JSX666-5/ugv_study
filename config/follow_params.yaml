@@ -1,0 +1,77 @@
+/**:  # applied to all nodes
+  ros__parameters:
+    use_sim_time: true
+
+    # ===== PEDESTRIAN SIMULATOR =====
+    ped_sim:
+      update_rate: 20.0
+      scenario_mode: 1
+      loop_trajectories: true
+      persons:
+        - id: 0
+          name: "pedestrian_0"
+          start_pos: [-3.0, 3.0]
+          end_pos: [3.0, 3.0]
+          speed: 0.5
+          start_delay: 0.0
+        - id: 1
+          name: "pedestrian_1"
+          start_pos: [3.0, 3.0]
+          end_pos: [-3.0, 3.0]
+          speed: 0.5
+          start_delay: 0.0
+        - id: 2
+          name: "pedestrian_2"
+          start_pos: [3.0, 2.8]
+          end_pos: [-3.0, 2.8]
+          speed: 0.3
+          start_delay: 10.0
+
+    # ===== PERSON DETECTOR =====
+    person_detector:
+      update_rate: 20.0
+      noise_stddev_pos: 0.05
+      drop_probability: 0.02
+      camera:
+        horizontal_fov: 1.0472
+        image_width: 640
+        image_height: 480
+        max_range: 3.0
+      person_radius: 0.30
+      person_height: 1.80
+
+    # ===== MULTI-OBJECT TRACKER =====
+    tracker:
+      update_rate: 20.0
+      process_noise_pos: 0.1
+      process_noise_vel: 0.5
+      measurement_noise: 0.1
+      mahalanobis_threshold: 5.99
+      track_lost_max: 30
+      track_confirm_min: 3
+
+    # ===== FOLLOW CONTROLLER =====
+    controller:
+      update_rate: 20.0
+      desired_distance: 1.2
+      distance_deadband: 0.15
+      max_linear_vel: 0.5
+      max_angular_vel: 0.8
+      search_rotation_vel: 0.3
+      pid_distance:
+        kp: 0.8
+        ki: 0.05
+        kd: 0.3
+        max_integral: 0.5
+      pid_angle:
+        kp: 1.2
+        ki: 0.1
+        kd: 0.2
+        max_integral: 0.5
+      avoidance:
+        safety_radius: 0.5
+        robot_width: 0.4
+        min_gap_width: 0.6
+        max_avoid_linear_vel: 0.25
+        gap_angle_weight: 0.7
+      reacquire_timeout: 3.0
